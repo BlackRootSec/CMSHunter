@@ -1,0 +1,28 @@
+# Binaries
+bin/
+dist/
+cmshunter
+cmshunter.exe
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+vendor/
+
+# Output
+output/
+results/
+*.log
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
