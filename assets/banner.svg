@@ -1,165 +1,296 @@
-<svg width="1200" height="280" viewBox="0 0 1200 280" xmlns="http://www.w3.org/2000/svg">
+<svg width="1400" height="360" viewBox="0 0 1400 360" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <!-- Main gradient -->
-    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#0a0f1a;stop-opacity:1" />
-      <stop offset="50%" style="stop-color:#1a1a2e;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#16213e;stop-opacity:1" />
+    <!-- Deep organic background -->
+    <linearGradient id="deepBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#060910;stop-opacity:1" />
+      <stop offset="25%" style="stop-color:#0c1426;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#0e1a33;stop-opacity:1" />
+      <stop offset="75%" style="stop-color:#12203a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0a1628;stop-opacity:1" />
     </linearGradient>
 
-    <!-- Text gradient -->
-    <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#00D4AA;stop-opacity:1" />
-      <stop offset="30%" style="stop-color:#00B8D4;stop-opacity:1" />
-      <stop offset="60%" style="stop-color:#6C5CE7;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+    <!-- Organic text gradient - warm emerald to ocean -->
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+      <stop offset="20%" style="stop-color:#06D6A0;stop-opacity:1" />
+      <stop offset="45%" style="stop-color:#0DB5E6;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#8B5CF6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F59E0B;stop-opacity:1" />
+    </linearGradient>
+
+    <!-- Subtitle gradient -->
+    <linearGradient id="subGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#34D399;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#60A5FA;stop-opacity:1" />
     </linearGradient>
 
     <!-- Accent gradient -->
-    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#00D4AA;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#6C5CE7;stop-opacity:1" />
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8B5CF6;stop-opacity:1" />
     </linearGradient>
 
-    <!-- Glow filter -->
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+    <!-- Soft organic glow -->
+    <filter id="organicGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.06  0 0 0 0 0.84  0 0 0 0 0.66  0 0 0 0.3 0"/>
       <feMerge>
-        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="blur"/>
+      </feMerge>
+    </filter>
+
+    <!-- Text glow -->
+    <filter id="textGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
 
-    <!-- Soft glow -->
-    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+    <!-- Deep glow for particles -->
+    <filter id="particleGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.1  0 0 0 0 0.5  0 0 0 0 0.9  0 0 0 0.4 0"/>
       <feMerge>
-        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
 
-    <!-- Noise texture -->
-    <filter id="noise" x="0%" y="0%" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch" result="noise"/>
-      <feBlend in="SourceGraphic" in2="noise" mode="overlay" opacity="0.03"/>
+    <!-- Organic noise texture -->
+    <filter id="organicNoise" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feBlend in="SourceGraphic" in2="noise" mode="overlay" opacity="0.025"/>
     </filter>
 
-    <!-- Grid pattern -->
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,212,170,0.05)" stroke-width="0.5"/>
+    <!-- Soft vignette -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" style="stop-color:transparent;stop-opacity:0" />
+      <stop offset="70%" style="stop-color:transparent;stop-opacity:0" />
+      <stop offset="100%" style="stop-color:#060910;stop-opacity:0.6" />
+    </radialGradient>
+
+    <!-- Organic blob shapes -->
+    <path id="blob1" d="M 200,200 Q 280,150 350,200 Q 400,250 350,300 Q 280,350 200,300 Q 150,250 200,200" fill="url(#accentGrad)" opacity="0.04"/>
+    <path id="blob2" d="M 900,100 Q 980,60 1050,100 Q 1100,140 1050,180 Q 980,220 900,180 Q 850,140 900,100" fill="url(#accentGrad)" opacity="0.03"/>
+    <path id="blob3" d="M 1150,280 Q 1220,240 1280,280 Q 1320,320 1280,350 Q 1220,380 1150,350 Q 1090,320 1150,280" fill="url(#accentGrad)" opacity="0.035"/>
+
+    <!-- Flowing line pattern -->
+    <pattern id="flowLines" width="200" height="200" patternUnits="userSpaceOnUse">
+      <path d="M 0,50 Q 50,30 100,50 Q 150,70 200,50" fill="none" stroke="rgba(16,185,129,0.02)" stroke-width="0.5"/>
+      <path d="M 0,100 Q 50,80 100,100 Q 150,120 200,100" fill="none" stroke="rgba(139,92,246,0.02)" stroke-width="0.5"/>
+      <path d="M 0,150 Q 50,130 100,150 Q 150,170 200,150" fill="none" stroke="rgba(245,158,11,0.02)" stroke-width="0.5"/>
     </pattern>
 
-    <!-- Circuit pattern -->
-    <pattern id="circuit" width="80" height="80" patternUnits="userSpaceOnUse">
-      <rect x="0" y="38" width="80" height="2" fill="rgba(0,212,170,0.03)"/>
-      <rect x="38" y="0" width="2" height="80" fill="rgba(0,212,170,0.03)"/>
-      <circle cx="0" cy="0" r="2" fill="rgba(0,212,170,0.1)"/>
-      <circle cx="80" cy="0" r="2" fill="rgba(0,212,170,0.1)"/>
-      <circle cx="0" cy="80" r="2" fill="rgba(0,212,170,0.1)"/>
-      <circle cx="80" cy="80" r="2" fill="rgba(0,212,170,0.1)"/>
-    </pattern>
+    <!-- Breathing animation -->
+    <animate id="breathing" attributeName="opacity" values="0.03;0.06;0.03" dur="8s" repeatCount="indefinite"/>
+    <animate id="breathing2" attributeName="opacity" values="0.02;0.05;0.02" dur="10s" repeatCount="indefinite"/>
+    <animate id="breathing3" attributeName="opacity" values="0.025;0.055;0.025" dur="12s" repeatCount="indefinite"/>
   </defs>
 
-  <!-- Background -->
-  <rect width="1200" height="280" fill="url(#bgGradient)" filter="url(#noise)"/>
-  <rect width="1200" height="280" fill="url(#grid)"/>
-  <rect width="1200" height="280" fill="url(#circuit)"/>
+  <!-- Base background -->
+  <rect width="1400" height="360" fill="url(#deepBg)" filter="url(#organicNoise)"/>
+  <rect width="1400" height="360" fill="url(#flowLines)"/>
+  <rect width="1400" height="360" fill="url(#vignette)"/>
 
-  <!-- Top accent line -->
-  <line x1="0" y1="0" x2="1200" y2="0" stroke="url(#accentGradient)" stroke-width="3" opacity="0.8"/>
+  <!-- Organic floating blobs -->
+  <use href="#blob1">
+    <animate attributeName="opacity" values="0.03;0.06;0.03" dur="8s" repeatCount="indefinite"/>
+  </use>
+  <use href="#blob2">
+    <animate attributeName="opacity" values="0.02;0.05;0.02" dur="10s" repeatCount="indefinite"/>
+  </use>
+  <use href="#blob3">
+    <animate attributeName="opacity" values="0.025;0.055;0.025" dur="12s" repeatCount="indefinite"/>
+  </use>
 
-  <!-- Left accent bar -->
-  <rect x="80" y="40" width="4" height="200" rx="2" fill="url(#accentGradient)" filter="url(#glow)"/>
+  <!-- Subtle top border -->
+  <line x1="0" y1="0" x2="1400" y2="0" stroke="url(#accentGrad)" stroke-width="2" opacity="0.4"/>
 
-  <!-- Main title -->
-  <text x="110" y="135" font-family="'JetBrains Mono', 'Fira Code', 'Consolas', monospace" font-size="64" font-weight="800" fill="url(#textGradient)" filter="url(#softGlow)" letter-spacing="2">
+  <!-- Left accent - organic bar -->
+  <g transform="translate(100, 60)">
+    <path d="M 0,0 L 0,240 Q 6,250 12,240 L 12,0" fill="url(#accentGrad)" filter="url(#organicGlow)" opacity="0.7"/>
+    <path d="M 3,20 Q 8,80 3,140 Q 8,200 3,220" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-linecap="round">
+      <animate attributeName="stroke-dashoffset" values="0;200;0" dur="6s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Main title - hand-crafted feel -->
+  <text x="140" y="175" font-family="'Space Grotesk', 'Inter', 'SF Pro Display', -apple-system, sans-serif" font-size="78" font-weight="700" fill="url(#titleGrad)" filter="url(#textGlow)" letter-spacing="-1.5" paint-order="stroke fill">
     CMSHunter
   </text>
 
   <!-- Subtitle -->
-  <text x="110" y="175" font-family="'JetBrains Mono', 'Fira Code', 'Consolas', monospace" font-size="16" font-weight="400" fill="rgba(180,190,210,0.8)" letter-spacing="4">
-    ADVANCED CMS DETECTION FRAMEWORK
+  <text x="140" y="225" font-family="'Space Grotesk', 'Inter', -apple-system, sans-serif" font-size="18" font-weight="400" fill="url(#subGrad)" letter-spacing="6" text-transform="uppercase">
+    Advanced CMS Detection Framework
   </text>
 
-  <!-- Version badge -->
-  <g transform="translate(110, 205)">
-    <rect x="0" y="-16" width="120" height="28" rx="14" fill="rgba(0,212,170,0.15)" stroke="rgba(0,212,170,0.4)" stroke-width="1"/>
-    <text x="60" y="2" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" fill="#00D4AA" text-anchor="middle">v2.0.0</text>
+  <!-- Version pill - organic shape -->
+  <g transform="translate(140, 260)">
+    <path d="M 0,0 Q 8,-2 16,-2 L 130,-2 Q 138,-2 144,4 L 144,28 Q 138,34 130,34 L 16,34 Q 8,34 0,28 Z" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.35)" stroke-width="1"/>
+    <text x="72" y="20" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" fill="#10B981" text-anchor="middle">v2.1.0</text>
   </g>
 
-  <!-- Go badge -->
-  <g transform="translate(250, 205)">
-    <rect x="0" y="-16" width="80" height="28" rx="14" fill="rgba(0,173,216,0.15)" stroke="rgba(0,173,216,0.4)" stroke-width="1"/>
-    <text x="40" y="2" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" fill="#00ADD8" text-anchor="middle">Go 1.22+</text>
+  <!-- Go pill -->
+  <g transform="translate(290, 260)">
+    <path d="M 0,0 Q 8,-2 16,-2 L 110,-2 Q 118,-2 124,4 L 124,28 Q 118,34 110,34 L 16,34 Q 8,34 0,28 Z" fill="rgba(6,214,230,0.12)" stroke="rgba(6,214,230,0.35)" stroke-width="1"/>
+    <text x="62" y="20" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" fill="#06D6A0" text-anchor="middle">Go 1.22+</text>
   </g>
 
-  <!-- License badge -->
-  <g transform="translate(350, 205)">
-    <rect x="0" y="-16" width="80" height="28" rx="14" fill="rgba(108,92,231,0.15)" stroke="rgba(108,92,231,0.4)" stroke-width="1"/>
-    <text x="40" y="2" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" fill="#6C5CE7" text-anchor="middle">MIT</text>
+  <!-- License pill -->
+  <g transform="translate(420, 260)">
+    <path d="M 0,0 Q 8,-2 16,-2 L 100,-2 Q 108,-2 114,4 L 114,28 Q 108,34 100,34 L 16,34 Q 8,34 0,28 Z" fill="rgba(139,92,246,0.12)" stroke="rgba(139,92,246,0.35)" stroke-width="1"/>
+    <text x="57" y="20" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" fill="#8B5CF6" text-anchor="middle">MIT License</text>
   </g>
 
-  <!-- Right side decorative elements -->
-  <!-- Scanner line animation -->
-  <g transform="translate(900, 80)">
-    <rect x="0" y="0" width="200" height="120" fill="none" stroke="rgba(0,212,170,0.15)" stroke-width="1" rx="8"/>
-    <line x1="10" y1="60" x2="190" y2="60" stroke="rgba(0,212,170,0.3)" stroke-width="1" stroke-dasharray="10,5"/>
+  <!-- Right side - organic scanner visualization -->
+  <g transform="translate(980, 70)">
+    <!-- Scanner frame -->
+    <path d="M 0,0 Q 8,-2 16,-2 L 340,-2 Q 348,-2 354,4 L 354,180 Q 348,186 340,186 L 16,186 Q 8,186 0,184 Z" fill="rgba(14,26,51,0.6)" stroke="rgba(16,185,129,0.15)" stroke-width="1"/>
 
-    <!-- Pulse dots -->
-    <circle cx="30" cy="60" r="4" fill="#00D4AA" filter="url(#glow)">
-      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+    <!-- Scan lines - organic flowing -->
+    <g fill="none" stroke-width="1.5" stroke-linecap="round">
+      <path d="M 20,40 Q 80,35 160,40 Q 240,45 320,40" stroke="rgba(16,185,129,0.25)">
+        <animate attributeName="stroke-dasharray" values="20,100; 100,20; 20,100" dur="4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.2;0.5;0.2" dur="4s" repeatCount="indefinite"/>
+      </path>
+      <path d="M 20,80 Q 80,75 160,80 Q 240,85 320,80" stroke="rgba(6,214,230,0.2)">
+        <animate attributeName="stroke-dasharray" values="20,100; 100,20; 20,100" dur="4.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.15;0.4;0.15" dur="4.5s" repeatCount="indefinite"/>
+      </path>
+      <path d="M 20,120 Q 80,115 160,120 Q 240,125 320,120" stroke="rgba(139,92,246,0.18)">
+        <animate attributeName="stroke-dasharray" values="20,100; 100,20; 20,100" dur="5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.15;0.35;0.15" dur="5s" repeatCount="indefinite"/>
+      </path>
+      <path d="M 20,160 Q 80,155 160,160 Q 240,165 320,160" stroke="rgba(245,158,11,0.15)">
+        <animate attributeName="stroke-dasharray" values="20,100; 100,20; 20,100" dur="5.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.1;0.3;0.1" dur="5.5s" repeatCount="indefinite"/>
+      </path>
+    </g>
+
+    <!-- Active scanning pulse -->
+    <circle cx="175" cy="100" r="20" fill="none" stroke="url(#accentGrad)" stroke-width="2" opacity="0.4">
+      <animate attributeName="r" values="8;35;8" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.4;0;0.4" dur="3s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="70" cy="60" r="3" fill="#6C5CE7" filter="url(#glow)">
-      <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+    <circle cx="175" cy="100" r="12" fill="url(#accentGrad)" filter="url(#particleGlow)" opacity="0.6">
+      <animate attributeName="r" values="4;18;4" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="110" cy="60" r="3" fill="#FFA500" filter="url(#glow)">
-      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+
+    <!-- Data points flowing -->
+    <g>
+      <circle cx="50" cy="60" r="3" fill="#10B981" filter="url(#particleGlow)">
+        <animateMotion path="M 50,60 Q 150,50 300,60" dur="6s" repeatCount="indefinite" rotate="auto"/>
+      </circle>
+      <circle cx="80" cy="140" r="2.5" fill="#06D6A0" filter="url(#particleGlow)">
+        <animateMotion path="M 80,140 Q 180,130 330,140" dur="7s" repeatCount="indefinite" rotate="auto"/>
+      </circle>
+      <circle cx="30" cy="100" r="2" fill="#8B5CF6" filter="url(#particleGlow)">
+        <animateMotion path="M 30,100 Q 130,110 320,100" dur="5.5s" repeatCount="indefinite" rotate="auto"/>
+      </circle>
+    </g>
+  </g>
+
+  <!-- Feature badges - organic pills -->
+  <g transform="translate(980, 270)" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="500">
+    <g transform="translate(0, 0)">
+      <path d="M 0,0 Q 8,-2 16,-2 L 130,-2 Q 138,-2 144,4 L 144,26 Q 138,32 130,32 L 16,32 Q 8,32 0,26 Z" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.25)" stroke-width="1"/>
+      <text x="72" y="19" fill="#34D399" text-anchor="middle">⚡ Worker Pool</text>
+    </g>
+    <g transform="translate(160, 0)">
+      <path d="M 0,0 Q 8,-2 16,-2 L 160,-2 Q 168,-2 174,4 L 174,26 Q 168,32 160,32 L 16,32 Q 8,32 0,26 Z" fill="rgba(6,214,230,0.1)" stroke="rgba(6,214,230,0.25)" stroke-width="1"/>
+      <text x="87" y="19" fill="#06D6A0" text-anchor="middle">🧠 Weighted Confidence</text>
+    </g>
+    <g transform="translate(340, 0)">
+      <path d="M 0,0 Q 8,-2 16,-2 L 130,-2 Q 138,-2 144,4 L 144,26 Q 138,32 130,32 L 16,32 Q 8,32 0,26 Z" fill="rgba(139,92,246,0.1)" stroke="rgba(139,92,246,0.25)" stroke-width="1"/>
+      <text x="72" y="19" fill="#A78BFA" text-anchor="middle">🔒 TLS Enforced</text>
+    </g>
+  </g>
+
+  <!-- Bottom border -->
+  <line x1="0" y1="360" x2="1400" y2="360" stroke="url(#accentGrad)" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Organic corner ornaments -->
+  <g stroke="url(#accentGrad)" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.25">
+    <!-- Top left -->
+    <path d="M 30,30 L 30,10 Q 30,4 36,4 L 80,4"/>
+    <path d="M 30,30 L 10,30 Q 4,30 4,24 L 4,60"/>
+    <!-- Top right -->
+    <path d="M 1370,30 L 1370,10 Q 1370,4 1364,4 L 1320,4"/>
+    <path d="M 1370,30 L 1390,30 Q 1396,30 1396,24 L 1396,60"/>
+    <!-- Bottom left -->
+    <path d="M 30,330 L 30,350 Q 30,356 36,356 L 80,356"/>
+    <path d="M 30,330 L 10,330 Q 4,330 4,336 L 4,300"/>
+    <!-- Bottom right -->
+    <path d="M 1370,330 L 1370,350 Q 1370,356 1364,356 L 1320,356"/>
+    <path d="M 1370,330 L 1390,330 Q 1396,330 1396,336 L 1396,300"/>
+  </g>
+
+  <!-- Floating organic particles - more natural movement -->
+  <g filter="url(#particleGlow)">
+    <circle cx="80" cy="45" r="1.8" fill="#10B981" opacity="0.5">
+      <animate attributeName="cy" values="45;38;45" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="80;85;80" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.5;0.15;0.5" dur="6s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="150" cy="60" r="4" fill="#00D4AA" filter="url(#glow)">
-      <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+    <circle cx="220" cy="85" r="1.2" fill="#06D6A0" opacity="0.4">
+      <animate attributeName="cy" values="85;78;85" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="220;215;220" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.4;0.1;0.4" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="380" cy="35" r="2" fill="#8B5CF6" opacity="0.35">
+      <animate attributeName="cy" values="35;28;35" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="380;388;380" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.35;0.08;0.35" dur="7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="550" cy="65" r="1.5" fill="#F59E0B" opacity="0.3">
+      <animate attributeName="cy" values="65;58;65" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="550;545;550" dur="10s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.3;0.05;0.3" dur="9s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="720" cy="40" r="1.2" fill="#10B981" opacity="0.4">
+      <animate attributeName="cy" values="40;33;40" dur="7.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="720;728;720" dur="8.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.4;0.1;0.4" dur="7.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="880" cy="70" r="1.8" fill="#06D6A0" opacity="0.35">
+      <animate attributeName="cy" values="70;63;70" dur="8.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="880;875;880" dur="9.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.35;0.08;0.35" dur="8.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1100" cy="35" r="1.3" fill="#8B5CF6" opacity="0.3">
+      <animate attributeName="cy" values="35;28;35" dur="6.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="1100;1108;1100" dur="7.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.3;0.06;0.3" dur="6.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1250" cy="55" r="1.6" fill="#F59E0B" opacity="0.25">
+      <animate attributeName="cy" values="55;48;55" dur="9.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="1250;1242;1250" dur="10.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.25;0.04;0.25" dur="9.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="600" cy="280" r="1.4" fill="#10B981" opacity="0.4">
+      <animate attributeName="cy" values="280;273;280" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="600;608;600" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.4;0.12;0.4" dur="7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="300" cy="310" r="1" fill="#06D6A0" opacity="0.35">
+      <animate attributeName="cy" values="310;303;310" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="300;295;300" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.35;0.08;0.35" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1150" cy="300" r="1.5" fill="#8B5CF6" opacity="0.3">
+      <animate attributeName="cy" values="300;293;300" dur="7.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="1150;1158;1150" dur="8.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.3;0.06;0.3" dur="7.5s" repeatCount="indefinite"/>
     </circle>
   </g>
 
-  <!-- Feature tags -->
-  <g transform="translate(900, 210)" font-family="'JetBrains Mono', monospace" font-size="11" fill="rgba(180,190,210,0.7)">
-    <text x="0" y="0">⚡ Worker Pool</text>
-    <text x="120" y="0">🧠 Weighted Confidence</text>
-    <text x="280" y="0">🔒 TLS Enforced</text>
-  </g>
-
-  <!-- Bottom accent line -->
-  <line x1="0" y1="280" x2="1200" y2="280" stroke="url(#accentGradient)" stroke-width="2" opacity="0.6"/>
-
-  <!-- Corner decorations -->
-  <!-- Top left -->
-  <path d="M 0 20 L 0 0 L 20 0" fill="none" stroke="rgba(0,212,170,0.3)" stroke-width="2"/>
-  <!-- Top right -->
-  <path d="M 1180 0 L 1200 0 L 1200 20" fill="none" stroke="rgba(108,92,231,0.3)" stroke-width="2"/>
-  <!-- Bottom left -->
-  <path d="M 0 260 L 0 280 L 20 280" fill="none" stroke="rgba(108,92,231,0.3)" stroke-width="2"/>
-  <!-- Bottom right -->
-  <path d="M 1180 280 L 1200 280 L 1200 260" fill="none" stroke="rgba(0,212,170,0.3)" stroke-width="2"/>
-
-  <!-- Floating particles -->
-  <circle cx="150" cy="30" r="1.5" fill="#00D4AA" opacity="0.6">
-    <animate attributeName="cy" values="30;25;30" dur="3s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.6;0.2;0.6" dur="3s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="400" cy="50" r="1" fill="#6C5CE7" opacity="0.5">
-    <animate attributeName="cy" values="50;45;50" dur="4s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.5;0.1;0.5" dur="4s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="650" cy="25" r="1.5" fill="#FFA500" opacity="0.4">
-    <animate attributeName="cy" values="25;20;25" dur="3.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.4;0.1;0.4" dur="3.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="850" cy="40" r="1" fill="#00D4AA" opacity="0.5">
-    <animate attributeName="cy" values="40;35;40" dur="4.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.5;0.1;0.5" dur="4.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="1050" cy="30" r="1" fill="#6C5CE7" opacity="0.4">
-    <animate attributeName="cy" values="30;25;30" dur="3.8s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.4;0.1;0.4" dur="3.8s" repeatCount="indefinite"/>
-  </circle>
+  <!-- Subtle signature -->
+  <text x="1300" y="345" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="rgba(100,116,139,0.4)" text-anchor="end" letter-spacing="1">
+    Crafted by BlackRootSec
+  </text>
 </svg>
