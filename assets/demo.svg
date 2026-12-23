@@ -1,0 +1,133 @@
+<svg width="900" height="500" viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="demoBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#161b22;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="termHeader" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#21262d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#161b22;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="successGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00D4AA;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00B8D4;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="warnGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FFA500;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF6B35;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="infoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#58A6FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#6C5CE7;stop-opacity:1" />
+    </linearGradient>
+
+    <filter id="terminalGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#00D4AA" flood-opacity="0.15"/>
+    </filter>
+
+    <filter id="textGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="4" y2="0" stroke="rgba(0,0,0,0.15)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="500" fill="url(#demoBg)"/>
+  <rect width="900" height="500" fill="url(#scanlines)"/>
+
+  <!-- Terminal window -->
+  <rect x="50" y="40" width="800" height="420" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1" filter="url(#terminalGlow)"/>
+
+  <!-- Title bar -->
+  <rect x="50" y="40" width="800" height="36" rx="8" fill="url(#termHeader)"/>
+  <circle cx="75" cy="58" r="6" fill="#ff5f56"/>
+  <circle cx="100" cy="58" r="6" fill="#ffbd2e"/>
+  <circle cx="125" cy="58" r="6" fill="#27ca3f"/>
+
+  <!-- Title text -->
+  <text x="200" y="63" font-family="'JetBrains Mono', monospace" font-size="12" fill="#8b949e">cmshunter -target https://example.com -output json</text>
+
+  <!-- Terminal content -->
+  <g font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="13" fill="#e6edf3">
+    <!-- Banner -->
+    <text x="80" y="110" fill="#00D4AA" filter="url(#textGlow)">
+      ██████╗███╗   ███╗███████╗██╗  ██╗██╗   ██╗███╗   ██╗████████╗███████╗██████╗
+    </text>
+    <text x="80" y="130" fill="#00D4AA" filter="url(#textGlow)">
+     ██╔════╝████╗ ████║██╔════╝██║  ██║██║   ██║████╗  ██║╚══██╔══╝██╔════╝██╔══██╗
+    </text>
+    <text x="80" y="150" fill="#00D4AA" filter="url(#textGlow)">
+     ██║     ██╔████╔██║███████╗███████║██║   ██║██╔██╗ ██║   ██║   █████╗  ██████╔╝
+    </text>
+    <text x="80" y="170" fill="#00D4AA" filter="url(#textGlow)">
+     ██║     ██║╚██╔╝██║╚════██║██╔══██║██║   ██║██║╚██╗██║   ██║   ██╔══╝  ██╔══██╗
+    </text>
+    <text x="80" y="190" fill="#00D4AA" filter="url(#textGlow)">
+     ╚██████╗██║ ╚═╝ ██║███████║██║  ██║╚██████╔╝██║ ╚████║   ██║   ███████╗██║  ██║
+    </text>
+    <text x="80" y="210" fill="#00D4AA" filter="url(#textGlow)">
+      ╚═════╝╚═╝     ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═══╝   ╚═╝   ╚══════╝╚═╝  ╚═╝
+    </text>
+
+    <!-- Version -->
+    <text x="80" y="235" fill="#8b949e">                    v2.0.0  •  Go 1.22+  •  MIT License</text>
+    <text x="80" y="250" fill="#8b949e">                    Developed by BlackRootSec</text>
+
+    <line x1="80" y1="258" x2="820" y2="258" stroke="#30363d" stroke-width="1"/>
+
+    <!-- Scan progress -->
+    <text x="80" y="285" fill="#58A6FF">[INFO]  Starting scan with 100 workers...</text>
+    <text x="80" y="305" fill="#58A6FF">[INFO]  DNS resolver initialized (LRU cache: 10000 entries)</text>
+    <text x="80" y="325" fill="#58A6FF">[INFO]  HTTP transport tuned (MaxIdleConns=1000, MaxConnsPerHost=100)</text>
+    <text x="80" y="345" fill="#58A6FF">[INFO]  Fingerprint engine loaded (60+ CMS profiles)</text>
+
+    <line x1="80" y1="355" x2="820" y2="355" stroke="#30363d" stroke-width="1"/>
+
+    <!-- Results -->
+    <text x="80" y="380" fill="#00D4AA" font-weight="bold">[FOUND]  https://example.com</text>
+    <text x="100" y="400" fill="#8b949e">CMS: WordPress</text>
+    <text x="100" y="418" fill="#00D4AA">Version: 6.5.2</text>
+    <text x="100" y="436" fill="#FFA500">Confidence: 95%</text>
+    <text x="100" y="454" fill="#58A6FF">Evidence: 4 signals (meta, header, path, cookie)</text>
+    <text x="100" y="472" fill="#8b949e">Duration: 245ms  •  2026-01-15T10:30:00Z</text>
+  </g>
+
+  <!-- Progress bar animation -->
+  <rect x="550" y="410" width="280" height="8" rx="4" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+  <rect x="552" y="412" width="260" height="4" rx="2" fill="url(#successGrad)">
+    <animate attributeName="width" values="0;260;260" dur="3s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Pulsing cursor -->
+  <text x="80" y="490" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00D4AA">
+    <tspan>❯</tspan><tspan fill="#e6edf3"> cmshunter scan complete  </tspan>
+    <tspan fill="#00D4AA" style="animation: blink 1s infinite;">█</tspan>
+  </text>
+
+  <style>
+    <![CDATA[
+      @keyframes blink {
+        0%, 50% { opacity: 1; }
+        51%, 100% { opacity: 0; }
+      }
+      text tspan:last-child {
+        animation: blink 1s infinite;
+      }
+    ]]>
+  </style>
+
+  <!-- Side stats panel -->
+  <rect x="50" y="480" width="800" height="20" rx="4" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="80" y="494" font-family="'JetBrains Mono', monospace" font-size="10" fill="#8b949e">Targets: 1  •  Found: 1  •  Errors: 0  •  Rate: 43/s  •  Memory: 18MB  •  CPU: 15%</text>
+</svg>

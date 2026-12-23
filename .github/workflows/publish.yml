@@ -1,0 +1,33 @@
+name: Publish Go Package
+
+on:
+  release:
+    types: [created]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: 1.22
+
+      - name: Publish Package
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          go mod edit -module github.com/BlackRootSec/cmshunter
+          go mod tidy
+          go build ./cmd/cmshunter
+          # GitHub Packages for Go usually serves as a proxy/module registry.
+          # To publish properly, we need to ensure GITHUB_TOKEN has permission.
+          # Since Go modules are usually fetched via proxy, this step might be
+          # more about preparing the repo for `go get` usage.
+          echo "Package is ready for import via github.com/BlackRootSec/cmshunter"

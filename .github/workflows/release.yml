@@ -1,0 +1,400 @@
+name: 🚀 Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version tag (e.g., v2.1.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  packages: write
+  attestations: write
+  id-token: write
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  # 🧪 TEST & LINT
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  test:
+    name: 🧪 Test & Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 🔧 Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: true
+
+      - name: 📦 Download Dependencies
+        run: go mod download
+
+      - name: 🎨 Format Check
+        run: |
+          if [ "$(gofumpt -l . | wc -l)" -gt 0 ]; then
+            echo "❌ Code not formatted. Run 'gofumpt -w .'"
+            gofumpt -l .
+            exit 1
+          fi
+
+      - name: 📦 Import Check
+        run: |
+          if [ "$(goimports -l . | wc -l)" -gt 0 ]; then
+            echo "❌ Imports not organized. Run 'goimports -w .'"
+            goimports -l .
+            exit 1
+          fi
+
+      - name: 🔍 Lint
+        uses: golangci/golangci-lint-action@v6
+        with:
+          version: latest
+          args: --timeout=10m
+
+      - name: 🧪 Unit Tests
+        run: go test ./... -race -coverprofile=coverage.out -covermode=atomic
+
+      - name: 📊 Coverage
+        uses: codecov/codecov-action@v4
+        with:
+          files: ./coverage.out
+          flags: unittests
+          fail_ci_if_error: false
+
+      - name: 🏗 Build Check
+        run: go build -ldflags="-s -w" -o cmshunter ./cmd/cmshunter
+
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  # 🔒 SECURITY SCAN
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  security:
+    name: 🔒 Security Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+
+      - name: 🔧 Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: 🛡 Gosec
+        uses: securego/gosec@master
+        with:
+          args: '-exclude=G104 ./...'
+
+      - name: 📋 Govulncheck
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@latest
+          govulncheck ./...
+
+      - name: 🔐 Nancy (Dependency Check)
+        uses: sonatype-nexus-community/nancy-github-action@v1
+
+      - name: 📦 Syft SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          format: spdx-json
+          output-file: sbom.spdx.json
+
+      - name: 📤 Upload SBOM
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: sbom.spdx.json
+          category: sbom
+
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  # 🏗 BUILD MULTI-ARCH BINARIES
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  build:
+    name: 🏗 Build Binaries
+    needs: [test, security]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        include:
+          - goos: linux
+            goarch: amd64
+            suffix: ''
+          - goos: linux
+            goarch: arm64
+            suffix: ''
+          - goos: darwin
+            goarch: amd64
+            suffix: ''
+          - goos: darwin
+            goarch: arm64
+            suffix: ''
+          - goos: windows
+            goarch: amd64
+            suffix: '.exe'
+          - goos: windows
+            goarch: arm64
+            suffix: '.exe'
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 🔧 Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: true
+
+      - name: 📦 Download Dependencies
+        run: go mod download
+
+      - name: 🏗 Build
+        env:
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+          CGO_ENABLED: '0'
+        run: |
+          VERSION=${GITHUB_REF_NAME#v}
+          LDFLAGS="-s -w -X main.version=$VERSION -X main.commit=$(git rev-parse --short HEAD) -X main.date=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          go build -ldflags="$LDFLAGS" -o cmshunter${{ matrix.suffix }} ./cmd/cmshunter
+
+      - name: 📦 Archive
+        run: |
+          tar -czf cmshunter_${{ matrix.goos }}_${{ matrix.goarch }}.tar.gz cmshunter${{ matrix.suffix }}
+
+      - name: 📤 Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cmshunter-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: cmshunter_${{ matrix.goos }}_${{ matrix.goarch }}.tar.gz
+          retention-days: 30
+
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  # 🐳 BUILD & PUSH DOCKER IMAGES
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  docker:
+    name: 🐳 Docker Multi-Arch
+    needs: [test, security]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      packages: write
+      attestations: write
+      id-token: write
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+
+      - name: 🐳 Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: 🔐 Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 📋 Extract Metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=ref,event=tag
+            type=ref,event=branch
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+          labels: |
+            org.opencontainers.image.title=CMSHunter
+            org.opencontainers.image.description=High-performance CMS detection framework
+            org.opencontainers.image.url=https://github.com/${{ github.repository }}
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.licenses=MIT
+
+      - name: 🏗 Build & Push
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          provenance: true
+          sbom: true
+
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  # ✅ VERIFY RELEASE ARTIFACTS
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  verify:
+    name: ✅ Verify Artifacts
+    needs: [build, docker]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 📥 Download All Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          pattern: cmshunter-*
+          merge-multiple: true
+
+      - name: 📋 List Artifacts
+        run: |
+          ls -la artifacts/
+          echo "Total: $(ls artifacts/ | wc -l) files"
+
+      - name: ✅ Verify Binaries
+        run: |
+          for f in artifacts/cmshunter_*.tar.gz; do
+            echo "Testing $f..."
+            tar -xzf "$f" -C /tmp
+            /tmp/cmshunter --version || /tmp/cmshunter.exe --version
+          done
+
+      - name: 🔐 Generate Checksums
+        run: |
+          cd artifacts
+          sha256sum * > checksums.txt
+          cat checksums.txt
+
+      - name: 📤 Upload Checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: checksums
+          path: artifacts/checksums.txt
+          retention-days: 90
+
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  # 📦 CREATE GITHUB RELEASE
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  release:
+    name: 📦 Create Release
+    needs: [verify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: 📥 Download Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          pattern: cmshunter-*
+          merge-multiple: true
+
+      - name: 📥 Download Checksums
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          pattern: checksums
+          merge-multiple: true
+
+      - name: 📋 Prepare Release Notes
+        id: notes
+        run: |
+          VERSION=${GITHUB_REF_NAME#v}
+          cat << 'EOF' > release_notes.md
+          ## 🚀 CMSHunter ${{ github.ref_name }}
+
+          ### 📦 Installation
+
+          #### Pre-built Binaries
+          ```bash
+          # Linux (amd64)
+          curl -sL https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/cmshunter_linux_amd64.tar.gz | tar xz
+          sudo mv cmshunter /usr/local/bin/
+
+          # Linux (arm64)
+          curl -sL https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/cmshunter_linux_arm64.tar.gz | tar xz
+
+          # macOS (Intel)
+          curl -sL https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/cmshunter_darwin_amd64.tar.gz | tar xz
+
+          # macOS (Apple Silicon)
+          curl -sL https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/cmshunter_darwin_arm64.tar.gz | tar xz
+
+          # Windows (PowerShell)
+          irm https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/cmshunter_windows_amd64.zip | iex
+          ```
+
+          #### Docker
+          ```bash
+          docker pull ghcr.io/${{ github.repository }}:${{ github.ref_name }}
+          docker pull ghcr.io/${{ github.repository }}:latest
+          ```
+
+          #### Package Managers
+          ```bash
+          # Homebrew
+          brew tap BlackRootSec/tap && brew install cmshunter
+
+          # Scoop
+          scoop bucket add blackrootsec https://github.com/BlackRootSec/scoop-bucket
+          scoop install cmshunter
+
+          # AUR
+          yay -S cmshunter
+          ```
+
+          ### 🔐 Checksums
+          \`\`\`
+          $(cat release-assets/checksums.txt)
+          \`\`\`
+
+          ### 📋 Changelog
+          See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for full details.
+
+          ### 📚 Documentation
+          - [Wiki](https://github.com/${{ github.repository }}/wiki)
+          - [API Reference](https://pkg.go.dev/github.com/${{ github.repository }})
+          EOF
+          cat release_notes.md
+
+      - name: 📦 Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: 🚀 CMSHunter ${{ github.ref_name }}
+          body_path: release_notes.md
+          files: |
+            release-assets/cmshunter_*.tar.gz
+            release-assets/checksums.txt
+          draft: false
+          prerelease: ${{ contains(github.ref_name, 'rc') || contains(github.ref_name, 'beta') || contains(github.ref_name, 'alpha') }}
+          generate_release_notes: false
+
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  # 📢 NOTIFY
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  notify:
+    name: 📢 Notify
+    needs: [release]
+    runs-on: ubuntu-latest
+    if: success()
+    steps:
+      - name: 🎉 Success
+        run: |
+          echo "✅ Release ${{ github.ref_name }} published successfully!"
+          echo "🔗 https://github.com/${{ github.repository }}/releases/tag/${{ github.ref_name }}"
+          echo "🐳 Docker: ghcr.io/${{ github.repository }}:${{ github.ref_name }}"
+          echo "📦 Binaries: 6 platforms (linux/amd64, linux/arm64, darwin/amd64, darwin/arm64, windows/amd64, windows/arm64)"
