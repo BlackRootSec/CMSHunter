@@ -1,25 +1,41 @@
 <svg width="1000" height="580" viewBox="0 0 1000 580" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <!-- Realistic terminal dark theme -->
+    <!-- Deep hacker background -->
+    <linearGradient id="deepBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#000000;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#000000;stop-opacity:1" />
+    </linearGradient>
+
     <linearGradient id="termBg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#0f0f11;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#09090b;stop-opacity:1" />
+      <stop offset="0%" style="stop-color:#000000;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#000a00;stop-opacity:1" />
     </linearGradient>
 
     <linearGradient id="headerBg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#18181b;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#0f0f11;stop-opacity:1" />
+      <stop offset="0%" style="stop-color:#001100;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#000000;stop-opacity:1" />
     </linearGradient>
 
-    <!-- Emerald accent -->
-    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#06D6A0;stop-opacity:1" />
+    <!-- Hacker green gradients -->
+    <linearGradient id="hackerGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00FF41;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#00CC33;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00FF88;stop-opacity:1" />
     </linearGradient>
 
-    <linearGradient id="oceanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#06D6A0;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#0DB5E6;stop-opacity:1" />
+    <linearGradient id="dimGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#006611;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#008822;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FFB800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFAA00;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF3333;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#CC0000;stop-opacity:1" />
     </linearGradient>
 
     <linearGradient id="violetGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -27,20 +43,28 @@
       <stop offset="100%" style="stop-color:#A78BFA;stop-opacity:1" />
     </linearGradient>
 
-    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#F59E0B;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#FBBF24;stop-opacity:1" />
-    </linearGradient>
+    <!-- CRT scanline overlay -->
+    <pattern id="scanlines" width="2" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="2" y2="0" stroke="rgba(0,255,65,0.04)" stroke-width="1"/>
+      <line x1="0" y1="2" x2="2" y2="2" stroke="rgba(0,0,0,0.3)" stroke-width="1"/>
+    </pattern>
 
-    <linearGradient id="successGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#34D399;stop-opacity:1" />
-    </linearGradient>
+    <!-- Heavy scanlines -->
+    <pattern id="heavyScanlines" width="1" height="2" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="1" y2="0" stroke="rgba(0,0,0,0.2)" stroke-width="1"/>
+    </pattern>
 
-    <!-- Subtle glow -->
-    <filter id="subtleGlow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.06  0 0 0 0 0.84  0 0 0 0 0.66  0 0 0 0.25 0"/>
+    <!-- Noise texture -->
+    <filter id="crtNoise" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feBlend in="SourceGraphic" in2="noise" mode="overlay" opacity="0.03"/>
+    </filter>
+
+    <!-- Terminal glow -->
+    <filter id="termGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0  0 0 0 0 1  0 0 0 0 0  0 0 0 0.4 0"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -49,6 +73,7 @@
 
     <filter id="textGlow" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0  0 0 0 0 0.9  0 0 0 0 0  0 0 0 0.7 0"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -56,179 +81,368 @@
     </filter>
 
     <filter id="cursorGlow" x="-100%" y="-100%" width="300%" height="300%">
-      <feGaussianBlur stdDeviation="6" result="blur"/>
-      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.06  0 0 0 0 0.84  0 0 0 0 0.66  0 0 0 0.8 0"/>
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0  0 0 0 0 1  0 0 0 0 0.2  0 0 0 0.8 0"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
 
-    <!-- Scanline overlay -->
-    <pattern id="scanlines" width="2" height="4" patternUnits="userSpaceOnUse">
-      <rect width="2" height="4" fill="rgba(0,0,0,0.08)"/>
-      <rect width="2" height="2" y="2" fill="rgba(0,0,0,0.15)"/>
-    </pattern>
+    <filter id="pulseGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0  0 0 0 0 1  0 0 0 0 0.3  0 0 0 0.5 0"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
 
-    <!-- Noise for texture -->
-    <filter id="noiseTexture" x="0%" y="0%" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" result="noise"/>
-      <feColorMatrix in="noise" type="saturate" values="0"/>
-      <feBlend in="SourceGraphic" in2="noise" mode="overlay" opacity="0.02"/>
+    <filter id="glitchBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1" result="blur"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="blur"/>
+      </feMerge>
     </filter>
 
     <!-- Window shadow -->
     <filter id="windowShadow" x="-30%" y="-20%" width="160%" height="140%">
-      <feDropShadow dx="0" dy="20" stdDeviation="30" flood-color="#000000" flood-opacity="0.5"/>
+      <feDropShadow dx="0" dy="30" stdDeviation="40" flood-color="#000000" flood-opacity="0.7"/>
     </filter>
+
+    <!-- Vignette -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="80%">
+      <stop offset="0%" style="stop-color:transparent;stop-opacity:0" />
+      <stop offset="70%" style="stop-color:transparent;stop-opacity:0" />
+      <stop offset="100%" style="stop-color:#000000;stop-opacity:0.9" />
+    </radialGradient>
+
+    <!-- Matrix rain pattern -->
+    <pattern id="matrixRain" width="100" height="200" patternUnits="userSpaceOnUse">
+      <text x="5" y="15" font-family="'JetBrains Mono', monospace" font-size="12" fill="rgba(0,255,65,0.02)" font-weight="bold">0</text>
+      <text x="25" y="45" font-family="'JetBrains Mono', monospace" font-size="12" fill="rgba(0,255,65,0.015)" font-weight="bold">1</text>
+      <text x="45" y="75" font-family="'JetBrains Mono', monospace" font-size="12" fill="rgba(0,255,65,0.02)" font-weight="bold">0</text>
+      <text x="65" y="105" font-family="'JetBrains Mono', monospace" font-size="12" fill="rgba(0,255,65,0.015)" font-weight="bold">1</text>
+      <text x="15" y="135" font-family="'JetBrains Mono', monospace" font-size="12" fill="rgba(0,255,65,0.02)" font-weight="bold">1</text>
+      <text x="85" y="165" font-family="'JetBrains Mono', monospace" font-size="12" fill="rgba(0,255,65,0.015)" font-weight="bold">0</text>
+      <text x="35" y="195" font-family="'JetBrains Mono', monospace" font-size="12" fill="rgba(0,255,65,0.02)" font-weight="bold">0</text>
+    </pattern>
+
+    <!-- Glitch keyframes -->
+    <animate id="glitchShift" attributeName="x" values="0;2;0;-1;0" dur="0.1s" repeatCount="indefinite" begin="3s;7s;11s;15s;19s;23s;27s"/>
+
+    <!-- Breathing pulse -->
+    <animate id="pulseSlow" attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+    <animate id="pulseFast" attributeName="opacity" values="0.3;0.9;0.3" dur="1s" repeatCount="indefinite"/>
   </defs>
 
-  <!-- Background -->
-  <rect width="1000" height="580" fill="#050507"/>
-  <rect width="1000" height="580" fill="url(#noiseTexture)"/>
+  <!-- Base background -->
+  <rect width="1000" height="580" fill="url(#deepBg)"/>
+  <rect width="1000" height="580" fill="url(#matrixRain)"/>
+  <rect width="1000" height="580" fill="url(#heavyScanlines)"/>
+  <rect width="1000" height="580" fill="url(#vignette)"/>
 
   <!-- Terminal window -->
   <g transform="translate(50, 30)">
     <!-- Window shadow -->
-    <rect x="0" y="0" width="900" height="520" rx="12" fill="none" filter="url(#windowShadow)"/>
+    <rect x="0" y="0" width="900" height="520" rx="0" fill="none" filter="url(#windowShadow)"/>
 
-    <!-- Window frame -->
-    <rect x="0" y="0" width="900" height="520" rx="12" fill="url(#termBg)" stroke="#27272a" stroke-width="1"/>
+    <!-- Window frame - sharp corners, hacker style -->
+    <rect x="0" y="0" width="900" height="520" rx="0" fill="url(#termBg)" stroke="#003311" stroke-width="1"/>
+    <rect x="0" y="0" width="900" height="520" rx="0" fill="none" stroke="#001100" stroke-width="1" stroke-dasharray="10,10"/>
 
     <!-- Title bar -->
-    <rect x="0" y="0" width="900" height="44" rx="12" fill="url(#headerBg)"/>
-    <rect x="0" y="44" width="900" height="1" fill="#27272a"/>
+    <rect x="0" y="0" width="900" height="34" fill="url(#headerBg)"/>
+    <line x1="0" y1="34" x2="900" y2="34" stroke="#003311" stroke-width="1"/>
 
-    <!-- Traffic lights - macOS style -->
-    <circle cx="20" cy="22" r="7" fill="#ff5f57"/>
-    <circle cx="42" cy="22" r="7" fill="#ffbd2e"/>
-    <circle cx="64" cy="22" r="7" fill="#28ca42"/>
+    <!-- Window controls - hacker style squares -->
+    <rect x="12" y="10" width="14" height="14" rx="2" fill="#FF3333" opacity="0.9"/>
+    <rect x="30" y="10" width="14" height="14" rx="2" fill="#FFB800" opacity="0.9"/>
+    <rect x="48" y="10" width="14" height="14" rx="2" fill="#00FF41" opacity="0.9"/>
 
     <!-- Window title -->
-    <text x="100" y="27" font-family="'SF Mono', 'JetBrains Mono', 'Fira Code', monospace" font-size="12" fill="#71717a" font-weight="400">
-      zsh  —  cmshunter  —  90×24
-    </text>
+    <text x="75" y="22" font-family="'JetBrains Mono', monospace" font-size="11" fill="#008822" font-weight="400">root@kali:~# cmshunter scan -t targets.txt --json --threads 200</text>
 
     <!-- Terminal content area -->
-    <rect x="0" y="44" width="900" height="476" fill="url(#termBg)"/>
+    <rect x="0" y="34" width="900" height="486" fill="url(#termBg)"/>
 
     <!-- Scanlines overlay -->
-    <rect x="0" y="44" width="900" height="476" fill="url(#scanlines)" pointer-events="none"/>
+    <rect x="0" y="34" width="900" height="486" fill="url(#scanlines)" pointer-events="none"/>
+    <rect x="0" y="34" width="900" height="486" filter="url(#crtNoise)"/>
 
     <!-- Content -->
-    <g font-family="'JetBrains Mono', 'Fira Code', 'SF Mono', monospace" font-size="13.5" line-height="1.6" fill="#e4e4e7">
+    <g font-family="'JetBrains Mono', monospace" font-size="12.5" line-height="1.55" fill="#00FF41" transform="translate(15, 58)">
       <!-- Prompt line 1 -->
-      <text x="24" y="78" fill="#71717a">❯</text>
-      <text x="42" y="78" fill="#a1a1aa">cmshunter scan -t https://acme-corp.com -o json --threads 100</text>
+      <text x="0" y="0" fill="#00FF41">┌─[</text>
+      <text x="22" y="0" fill="#00FF41" font-weight="700">root@kali</text>
+      <text x="105" y="0" fill="#00FF41">]─[</text>
+      <text x="127" y="0" fill="#00AA33" font-weight="700">~/cmshunter</text>
+      <text x="225" y="0" fill="#00FF41">]</text>
+      <text x="240" y="0" fill="#00FF41">└─▸</text>
+      <text x="280" y="0" fill="#00FF41" font-weight="700">$</text>
+      <text x="295" y="0" fill="#00CC33"> cmshunter scan -t targets.txt -o json --threads 200 --rate-limit 50</text>
 
-      <!-- Banner - ASCII art with gradient feel -->
-      <text x="24" y="115" fill="url(#emeraldGrad)" filter="url(#textGlow)" font-weight="600">
-        ██████╗ ██████╗ ██████╗ ███████╗██████╗ ███████╗███████╗████████╗
-      </text>
-      <text x="24" y="135" fill="url(#emeraldGrad)" filter="url(#textGlow)" font-weight="600">
-        ██╔══██╗██╔══██╗██╔══██╗██╔════╝██╔══██╗██╔════╝██╔════╝╚══██╔══╝
-      </text>
-      <text x="24" y="155" fill="url(#emeraldGrad)" filter="url(#textGlow)" font-weight="600">
-        ██████╔╝██████╔╝██████╔╝█████╗  ██████╔╝█████╗  █████╗     ██║
-      </text>
-      <text x="24" y="175" fill="url(#emeraldGrad)" filter="url(#textGlow)" font-weight="600">
-        ██╔═══╝ ██╔══██╗██╔══██╗██╔══╝  ██╔══██╗██╔══╝  ██╔══╝     ██║
-      </text>
-      <text x="24" y="195" fill="url(#emeraldGrad)" filter="url(#textGlow)" font-weight="600">
-        ██║     ██║  ██║██║  ██║███████╗██║  ██║███████╗███████╗   ██║
-      </text>
-      <text x="24" y="215" fill="url(#emeraldGrad)" filter="url(#textGlow)" font-weight="600">
-        ╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝   ╚═╝
+      <!-- Typing animation on command -->
+      <text x="280" y="0" fill="#00FF41" font-weight="700" id="cmdCursor">▋
+        <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
       </text>
 
-      <!-- Meta info -->
-      <text x="24" y="242" fill="#71717a">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</text>
+      <!-- ASCII banner with glitch effect -->
+      <g transform="translate(0, 28)">
+        <text x="0" y="0" fill="url(#hackerGreen)" filter="url(#textGlow)" font-weight="800" font-size="14" letter-spacing="-1">▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄</text>
+        <text x="0" y="22" fill="url(#hackerGreen)" filter="url(#textGlow)" font-weight="800" font-size="14" letter-spacing="-1">█ ██████╗ ██████╗ ██████╗ ███████╗██████╗ ███████╗███████╗████████╗ █</text>
+        <text x="0" y="40" fill="url(#hackerGreen)" filter="url(#textGlow)" font-weight="800" font-size="14" letter-spacing="-1">█ ██╔══██╗██╔══██╗██╔══██╗██╔════╝██╔══██╗██╔════╝██╔════╝╚══██╔══╝ █</text>
+        <text x="0" y="58" fill="url(#hackerGreen)" filter="url(#textGlow)" font-weight="800" font-size="14" letter-spacing="-1">█ ██████╔╝██████╔╝██████╔╝█████╗  ██████╔╝█████╗  █████╗     ██║    █</text>
+        <text x="0" y="76" fill="url(#hackerGreen)" filter="url(#textGlow)" font-weight="800" font-size="14" letter-spacing="-1">█ ██╔═══╝ ██╔══██╗██╔══██╗██╔══╝  ██╔══██╗██╔══╝  ██╔══╝     ██║    █</text>
+        <text x="0" y="94" fill="url(#hackerGreen)" filter="url(#textGlow)" font-weight="800" font-size="14" letter-spacing="-1">█ ██║     ██║  ██║██║  ██║███████╗██║  ██║███████╗███████╗   ██║    █</text>
+        <text x="0" y="112" fill="url(#hackerGreen)" filter="url(#textGlow)" font-weight="800" font-size="14" letter-spacing="-1">█ ╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝   ╚═╝    █</text>
+        <text x="0" y="130" fill="url(#hackerGreen)" filter="url(#textGlow)" font-weight="800" font-size="14" letter-spacing="-1">▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀</text>
 
-      <text x="24" y="265" fill="#a1a1aa">  Version: </text><text x="130" y="265" fill="url(#emeraldGrad)" font-weight="500">v2.1.0</text>
-      <text x="210" y="265" fill="#71717a">•</text>
-      <text x="222" y="265" fill="#a1a1aa"> Go: </text><text x="258" y="265" fill="url(#oceanGrad)" font-weight="500">1.22.4</text>
-      <text x="330" y="265" fill="#71717a">•</text>
-      <text x="342" y="265" fill="#a1a1aa"> License: </text><text x="412" y="265" fill="url(#violetGrad)" font-weight="500">MIT</text>
-      <text x="475" y="265" fill="#71717a">•</text>
-      <text x="487" y="265" fill="#a1a1aa"> Author: </text><text x="540" y="265" fill="#a1a1aa">BlackRootSec</text>
+        <!-- Glitch overlay -->
+        <text x="2" y="60" fill="#FF3333" opacity="0.15" filter="url(#glitchBlur)" font-weight="800" font-size="14" letter-spacing="-1">
+          █ ██████╔╝██████╔╝██████╔╝█████╗  ██████╔╝█████╗  █████╗     ██║    █
+          <animate attributeName="x" values="2;4;2;-2;2" dur="0.1s" repeatCount="indefinite" begin="4s;8s;12s;16s;20s"/>
+        </text>
+        <text x="-1" y="59" fill="#00FF88" opacity="0.1" filter="url(#glitchBlur)" font-weight="800" font-size="14" letter-spacing="-1">
+          █ ██████╔╝██████╔╝██████╔╝█████╗  ██████╔╝█████╗  █████╗     ██║    █
+          <animate attributeName="x" values="-1;-3;-1;1;-1" dur="0.1s" repeatCount="indefinite" begin="4.05s;8.05s;12.05s;16.05s;20.05s"/>
+        </text>
+      </g>
 
-      <text x="24" y="290" fill="#71717a">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</text>
+      <!-- Separator -->
+      <text x="0" y="165" fill="#003311">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</text>
 
-      <!-- Scan initialization -->
-      <text x="24" y="318" fill="url(#oceanGrad)">[INFO]</text>
-      <text x="85" y="318" fill="#a1a1aa"> Initializing CMSHunter scanner...</text>
+      <!-- System info -->
+      <text x="0" y="190" fill="#006611">[SYSTEM] CMSHunter v2.1.0 | Go 1.22.4 | linux/amd64 | MIT License | BlackRootSec</text>
 
-      <text x="24" y="340" fill="url(#oceanGrad)">[INFO]</text>
-      <text x="85" y="340" fill="#a1a1aa"> Worker pool started: </text><text x="235" y="340" fill="url(#emeraldGrad)" font-weight="600">100 workers</text>
+      <text x="0" y="212" fill="#003311">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</text>
 
-      <text x="24" y="362" fill="url(#oceanGrad)">[INFO]</text>
-      <text x="85" y="362" fill="#a1a1aa"> DNS resolver ready: </text><text x="235" y="362" fill="url(#emeraldGrad)" font-weight="600">LRU cache (10,000 entries)</text>
+      <!-- Initialization sequence -->
+      <g id="initSequence">
+        <text x="0" y="238" fill="#00FF41">[★]</text>
+        <text x="22" y="238" fill="#00CC33"> INIT</text>
+        <text x="70" y="238" fill="#008822"> Initializing CMSHunter scanner v2.1.0...</text>
 
-      <text x="24" y="384" fill="url(#oceanGrad)">[INFO]</text>
-      <text x="85" y="384" fill="#a1a1aa"> HTTP transport tuned: </text><text x="245" y="384" fill="url(#emeraldGrad)" font-weight="600">MaxIdleConns=1000, MaxConnsPerHost=100</text>
+        <text x="0" y="258" fill="#00FF41">[★]</text>
+        <text x="22" y="258" fill="#00CC33"> WORKER</text>
+        <text x="90" y="258" fill="#008822"> Spawning worker pool: </text>
+        <text x="230" y="258" fill="#00FF41" font-weight="700" id="workerCount">0</text>
+        <text x="260" y="258" fill="#008822">/200 workers</text>
 
-      <text x="24" y="406" fill="url(#oceanGrad)">[INFO]</text>
-      <text x="85" y="406" fill="#a1a1aa"> Fingerprint engine loaded: </text><text x="275" y="406" fill="url(#emeraldGrad)" font-weight="600">67 CMS profiles</text>
+        <text x="0" y="278" fill="#00FF41">[★]</text>
+        <text x="22" y="278" fill="#00CC33"> DNS</text>
+        <text x="60" y="278" fill="#008822"> LRU cache initialized: </text>
+        <text x="230" y="278" fill="#00FF41" font-weight="700" id="dnsCount">0</text>
+        <text x="270" y="278" fill="#008822">/10,000 entries</text>
 
-      <text x="24" y="428" fill="url(#oceanGrad)">[INFO]</text>
-      <text x="85" y="428" fill="#a1a1aa"> Rate limiter: </text><text x="195" y="428" fill="url(#emeraldGrad)" font-weight="600">per-host token bucket (10 req/s)</text>
+        <text x="0" y="298" fill="#00FF41">[★]</text>
+        <text x="22" y="298" fill="#00CC33"> NET</text>
+        <text x="60" y="298" fill="#008822"> HTTP transport tuned: MaxIdleConns=1000, MaxConnsPerHost=100, KeepAlive=90s</text>
 
-      <text x="24" y="452" fill="#71717a">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</text>
+        <text x="0" y="318" fill="#00FF41">[★]</text>
+        <text x="22" y="318" fill="#00CC33"> FP</text>
+        <text x="60" y="318" fill="#008822"> Fingerprint engine loaded: </text>
+        <text x="280" y="318" fill="#00FF41" font-weight="700" id="fpCount">0</text>
+        <text x="310" y="318" fill="#008822">/67 CMS profiles</text>
 
-      <!-- Scanning animation -->
-      <text x="24" y="475" fill="url(#emeraldGrad)" font-weight="600">[SCAN]</text>
-      <text x="85" y="475" fill="#a1a1aa"> Starting scan of </text><text x="215" y="475" fill="url(#emeraldGrad)" font-weight="600">1 target</text><text x="285" y="475" fill="#a1a1aa">...</text>
+        <text x="0" y="338" fill="#00FF41">[★]</text>
+        <text x="22" y="338" fill="#00CC33"> RATE</text>
+        <text x="60" y="338" fill="#008822"> Per-host token bucket: </text>
+        <text x="230" y="338" fill="#00FF41" font-weight="700">10 req/s</text>
+        <text x="300" y="338" fill="#008822"> burst=20</text>
 
-      <!-- Progress bar -->
-      <text x="24" y="500" fill="url(#amberGrad)">[PROGRESS]</text>
-      <text x="140" y="500" fill="#a1a1aa">████████████████████████████████████████</text>
-      <text x="540" y="500" fill="url(#emeraldGrad)" font-weight="600">100%</text>
+        <text x="0" y="358" fill="#00FF41">[★]</text>
+        <text x="22" y="358" fill="#00CC33"> TLS</text>
+        <text x="60" y="358" fill="#008822"> TLS 1.3 enforced | Certificate verification: ON | InsecureSkipVerify: OFF</text>
 
-      <!-- Results -->
-      <text x="24" y="525" fill="url(#emeraldGrad)" font-weight="600">[FOUND]</text>
-      <text x="90" y="525" fill="url(#emeraldGrad)" font-weight="600">https://acme-corp.com</text>
+        <text x="0" y="378" fill="#00FF41">[★]</text>
+        <text x="22" y="378" fill="#00CC33"> SEC</text>
+        <text x="60" y="378" fill="#008822"> IP blocklist active: loopback, link-local, multicast, cloud-metadata (169.254.169.254)</text>
+      </g>
 
-      <text x="24" y="545" fill="#71717a">  ├─ </text><text x="50" y="545" fill="#a1a1aa">CMS: </text><text x="100" y="545" fill="url(#emeraldGrad)" font-weight="600">WordPress</text>
-      <text x="24" y="565" fill="#71717a">  ├─ </text><text x="50" y="565" fill="#a1a1aa">Version: </text><text x="125" y="565" fill="url(#oceanGrad)" font-weight="500">6.5.3</text>
-      <text x="24" y="585" fill="#71717a">  ├─ </text><text x="50" y="585" fill="#a1a1aa">Confidence: </text><text x="165" y="585" fill="url(#successGrad)" font-weight="600">97%</text>
-      <text x="24" y="605" fill="#71717a">  ├─ </text><text x="50" y="605" fill="#a1a1aa">Evidence: </text><text x="135" y="605" fill="#a1a1aa">5 signals </text><text x="225" y="605" fill="#71717a">(meta, header, path, cookie, script)</text>
-      <text x="24" y="625" fill="#71717a">  └─ </text><text x="50" y="625" fill="#a1a1aa">Response: </text><text x="140" y="625" fill="url(#violetGrad)" font-weight="500">247ms</text><text x="205" y="625" fill="#71717a"> • </text><text x="225" y="625" fill="#71717a">2026-01-15 14:32:18 UTC</text>
+      <text x="0" y="400" fill="#003311">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</text>
 
-      <!-- Final prompt with blinking cursor -->
-      <text x="24" y="655" fill="#71717a">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</text>
-      <text x="24" y="680" fill="url(#emeraldGrad)" font-weight="600">❯</text>
-      <text x="42" y="680" fill="#e4e4e7"> Scan complete. Results saved to </text><text x="340" y="680" fill="url(#emeraldGrad)" font-weight="500">scan-results.json</text>
-      <text x="540" y="680" fill="url(#emeraldGrad)" id="cursor" filter="url(#cursorGlow)">█</text>
+      <!-- Scanning phase -->
+      <text x="0" y="425" fill="#00FF41" font-weight="700">[SCAN]</text>
+      <text x="50" y="425" fill="#00CC33"> Loading targets from </text>
+      <text x="220" y="425" fill="#00FF41" font-weight="700">targets.txt</text>
+      <text x="330" y="425" fill="#00CC33"> (</text>
+      <text x="340" y="425" fill="#00FF41" font-weight="700" id="targetCount">0</text>
+      <text x="360" y="425" fill="#00CC33"> targets )</text>
+
+      <text x="0" y="445" fill="#00FF41" font-weight="700">[SCAN]</text>
+      <text x="50" y="445" fill="#00CC33"> Starting distributed scan across </text>
+      <text x="300" y="445" fill="#00FF41" font-weight="700">200 workers</text>
+      <text x="400" y="445" fill="#00CC33">...</text>
+
+      <!-- Live progress bar -->
+      <text x="0" y="470" fill="#FFB800">[PROGRESS]</text>
+      <text x="90" y="470" fill="#008822">[</text>
+      <rect x="105" y="456" width="0" height="14" fill="url(#hackerGreen)" rx="2" id="progressBar">
+        <animate attributeName="width" values="0;600" dur="3s" begin="0.5s" fill="freeze" calcMode="spline" keySplines="0.2 0 0.4 1"/>
+      </rect>
+      <text x="710" y="470" fill="#008822">]</text>
+      <text x="725" y="470" fill="#00FF41" font-weight="700" id="progressPct">0%</text>
+
+      <text x="0" y="492" fill="#008822">  Scanned: </text>
+      <text x="90" y="492" fill="#00FF41" font-weight="700" id="scannedCount">0</text>
+      <text x="140" y="492" fill="#008822">/</text>
+      <text x="150" y="492" fill="#00FF41" font-weight="700">5000</text>
+      <text x="210" y="492" fill="#008822">  Rate: </text>
+      <text x="260" y="492" fill="#00FF41" font-weight="700" id="rateVal">0.0</text>
+      <text x="310" y="492" fill="#008822"> req/s  ETA: </text>
+      <text x="390" y="492" fill="#FFB800" font-weight="700" id="etaVal">00:00:00</text>
+      <text x="480" y="492" fill="#008822">  Errors: </text>
+      <text x="540" y="492" fill="#FF3333" font-weight="700" id="errorCount">0</text>
+      <text x="560" y="492" fill="#008822">  Filtered: </text>
+      <text x="620" y="492" fill="#8B5CF6" font-weight="700" id="filteredCount">0</text>
+
+      <!-- Results area -->
+      <text x="0" y="518" fill="#003311">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</text>
+
+      <text x="0" y="543" fill="#00FF41" font-weight="700">[FOUND]</text>
+      <text x="55" y="543" fill="#00FF41" font-weight="700" id="foundUrl">https://example.com</text>
+
+      <text x="20" y="563" fill="#006611">├─</text>
+      <text x="40" y="563" fill="#008822"> CMS: </text>
+      <text x="90" y="563" fill="#00FF41" font-weight="700" id="foundCms">WordPress</text>
+
+      <text x="20" y="583" fill="#006611">├─</text>
+      <text x="40" y="583" fill="#008822"> Version: </text>
+      <text x="110" y="583" fill="#00CC33" font-weight="500" id="foundVer">6.5.3</text>
+
+      <text x="20" y="603" fill="#006611">├─</text>
+      <text x="40" y="603" fill="#008822"> Confidence: </text>
+      <text x="140" y="603" fill="#00FF41" font-weight="700" id="foundConf">97%</text>
+
+      <text x="20" y="623" fill="#006611">├─</text>
+      <text x="40" y="623" fill="#008822"> Evidence: </text>
+      <text x="125" y="623" fill="#00CC33" font-weight="500" id="foundEvid">5 signals</text>
+      <text x="210" y="623" fill="#006611">(meta, header, path, cookie, script)</text>
+
+      <text x="20" y="643" fill="#006611">└─</text>
+      <text x="40" y="643" fill="#008822"> Response: </text>
+      <text x="130" y="643" fill="#8B5CF6" font-weight="500" id="foundResp">247ms</text>
+      <text x="190" y="643" fill="#006611">•</text>
+      <text x="205" y="643" fill="#006611"> 2026-01-15 14:32:18 UTC</text>
+
+      <text x="0" y="665" fill="#003311">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</text>
+
+      <!-- Final prompt -->
+      <text x="0" y="690" fill="#00FF41" font-weight="700">┌─[</text>
+      <text x="22" y="690" fill="#00FF41" font-weight="700">root@kali</text>
+      <text x="105" y="690" fill="#00FF41">]─[</text>
+      <text x="127" y="690" fill="#00AA33" font-weight="700">~/cmshunter</text>
+      <text x="225" y="690" fill="#00FF41">]</text>
+      <text x="240" y="690" fill="#00FF41">└─▸</text>
+      <text x="280" y="690" fill="#00FF41" font-weight="700">$</text>
+      <text x="295" y="690" fill="#00CC33"> Scan complete. Results saved to </text>
+      <text x="510" y="690" fill="#00FF41" font-weight="500">scan-results.json</text>
+      <text x="650" y="690" fill="#00FF41" filter="url(#cursorGlow)" id="finalCursor">█
+        <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+      </text>
     </g>
   </g>
 
-  <!-- Animations -->
-  <style>
-    <![CDATA[
-      @keyframes blink {
-        0%, 50% { opacity: 1; }
-        51%, 100% { opacity: 0; }
-      }
-      #cursor {
-        animation: blink 1s infinite;
-      }
-      /* Progress bar fill animation */
-      @keyframes progressFill {
-        0% { width: 0%; }
-        100% { width: 100%; }
-      }
-    ]]>
-  </style>
-
-  <!-- Animate progress bar -->
-  <g transform="translate(74, 44)">
-    <rect x="138" y="456" width="0" height="16" fill="url(#successGrad)" rx="4">
-      <animate attributeName="width" values="0;400" dur="2.5s" begin="1s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
-    </rect>
+  <!-- Matrix rain falling behind window -->
+  <g transform="translate(50, 30)" opacity="0.08">
+    <text x="20" y="-50" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00FF41" font-weight="bold">
+      <animate attributeName="y" values="-50;570" dur="10s" repeatCount="indefinite" calcMode="linear">0</animate>
+    </text>
+    <text x="60" y="-100" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00CC33" font-weight="bold">
+      <animate attributeName="y" values="-100;520" dur="12s" repeatCount="indefinite" calcMode="linear">1</animate>
+    </text>
+    <text x="100" y="-150" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00FF88" font-weight="bold">
+      <animate attributeName="y" values="-150;470" dur="9s" repeatCount="indefinite" calcMode="linear">0</animate>
+    </text>
+    <text x="140" y="-200" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00AA33" font-weight="bold">
+      <animate attributeName="y" values="-200;420" dur="11s" repeatCount="indefinite" calcMode="linear">1</animate>
+    </text>
+    <text x="180" y="-80" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00FF41" font-weight="bold">
+      <animate attributeName="y" values="-80;540" dur="10s" repeatCount="indefinite" calcMode="linear">1</animate>
+    </text>
+    <text x="220" y="-120" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00CC33" font-weight="bold">
+      <animate attributeName="y" values="-120;500" dur="12s" repeatCount="indefinite" calcMode="linear">0</animate>
+    </text>
+    <text x="260" y="-60" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00FF88" font-weight="bold">
+      <animate attributeName="y" values="-60;560" dur="9s" repeatCount="indefinite" calcMode="linear">0</animate>
+    </text>
+    <text x="300" y="-180" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00AA33" font-weight="bold">
+      <animate attributeName="y" values="-180;440" dur="11s" repeatCount="indefinite" calcMode="linear">1</animate>
+    </text>
+    <text x="340" y="-30" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00FF41" font-weight="bold">
+      <animate attributeName="y" values="-30;580" dur="10s" repeatCount="indefinite" calcMode="linear">1</animate>
+    </text>
+    <text x="380" y="-90" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00CC33" font-weight="bold">
+      <animate attributeName="y" values="-90;530" dur="12s" repeatCount="indefinite" calcMode="linear">0</animate>
+    </text>
+    <text x="420" y="-40" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00FF88" font-weight="bold">
+      <animate attributeName="y" values="-40;570" dur="9s" repeatCount="indefinite" calcMode="linear">0</animate>
+    </text>
+    <text x="460" y="-160" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00AA33" font-weight="bold">
+      <animate attributeName="y" values="-160;460" dur="11s" repeatCount="indefinite" calcMode="linear">1</animate>
+    </text>
+    <text x="500" y="-70" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00FF41" font-weight="bold">
+      <animate attributeName="y" values="-70;550" dur="10s" repeatCount="indefinite" calcMode="linear">1</animate>
+    </text>
+    <text x="540" y="-110" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00CC33" font-weight="bold">
+      <animate attributeName="y" values="-110;510" dur="12s" repeatCount="indefinite" calcMode="linear">0</animate>
+    </text>
+    <text x="580" y="-130" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00FF88" font-weight="bold">
+      <animate attributeName="y" values="-130;490" dur="9s" repeatCount="indefinite" calcMode="linear">0</animate>
+    </text>
+    <text x="620" y="-20" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00AA33" font-weight="bold">
+      <animate attributeName="y" values="-20;590" dur="11s" repeatCount="indefinite" calcMode="linear">1</animate>
+    </text>
+    <text x="660" y="-140" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00FF41" font-weight="bold">
+      <animate attributeName="y" values="-140;480" dur="10s" repeatCount="indefinite" calcMode="linear">1</animate>
+    </text>
+    <text x="700" y="-190" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00CC33" font-weight="bold">
+      <animate attributeName="y" values="-190;430" dur="12s" repeatCount="indefinite" calcMode="linear">0</animate>
+    </text>
+    <text x="740" y="-50" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00FF88" font-weight="bold">
+      <animate attributeName="y" values="-50;570" dur="9s" repeatCount="indefinite" calcMode="linear">0</animate>
+    </text>
+    <text x="780" y="-170" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00AA33" font-weight="bold">
+      <animate attributeName="y" values="-170;450" dur="11s" repeatCount="indefinite" calcMode="linear">1</animate>
+    </text>
+    <text x="820" y="-10" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00FF41" font-weight="bold">
+      <animate attributeName="y" values="-10;590" dur="10s" repeatCount="indefinite" calcMode="linear">1</animate>
+    </text>
+    <text x="860" y="-220" font-family="'JetBrains Mono', monospace" font-size="13" fill="#00CC33" font-weight="bold">
+      <animate attributeName="y" values="-220;400" dur="12s" repeatCount="indefinite" calcMode="linear">0</animate>
+    </text>
   </g>
 
-  <!-- Floating timestamp -->
-  <text x="850" y="565" font-family="'JetBrains Mono', monospace" font-size="11" fill="#3f3f46" text-anchor="end">
-    demo.cmshunter.dev
-  </text>
+  <!-- Floating particles -->
+  <g filter="url(#pulseGlow)">
+    <circle cx="80" cy="80" r="2" fill="#00FF41" opacity="0.7">
+      <animate attributeName="cy" values="80;70;80" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.7;0.1;0.7" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="180" cy="120" r="1.5" fill="#00CC33" opacity="0.6">
+      <animate attributeName="cy" values="120;110;120" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.6;0.08;0.6" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="380" cy="60" r="2.5" fill="#00FF88" opacity="0.5">
+      <animate attributeName="cy" values="60;50;60" dur="3.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.5;0.05;0.5" dur="3.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="580" cy="100" r="1.8" fill="#00AA33" opacity="0.55">
+      <animate attributeName="cy" values="100;90;100" dur="4.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.55;0.1;0.55" dur="4.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="880" cy="80" r="2" fill="#00FF41" opacity="0.6">
+      <animate attributeName="cy" values="80;70;80" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.6;0.1;0.6" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="950" cy="150" r="1.5" fill="#00CC33" opacity="0.5">
+      <animate attributeName="cy" values="150;140;150" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.5;0.08;0.5" dur="5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Hacker signature -->
+  <text x="950" y="565" font-family="'JetBrains Mono', monospace" font-size="10" fill="#003311" text-anchor="end">// BlackRootSec //</text>
 </svg>
